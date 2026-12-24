@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Atithi hotel tycoon</title>
+<meta name="claude:search" content="A 3D hotel management game set in India. You run a small guest house and grow it into a palace: build rooms, hire staff, set room rates with GST, handle funny events, host weddings and read a monthly profit and loss. The hotel is a colourful cutaway dollhouse with guests walking inside, day and night, rain and festivals. A tycoon or simulation game like SimTower or Hotel Empire, made for phones.">
+<meta name="theme-color" content="#c4155a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&family=Yatra+One&display=swap">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="view" aria-label="Your hotel in 3D. Drag to look around, pinch to zoom, tap rooms and guests."></canvas>
+<div id="layer"></div>
+
+<div id="hud" hidden>
+  <button id="cash" class="tag hole num" data-act="open:books" aria-label="Cash. Open Books"></button>
+  <div id="when" aria-live="off"></div>
+  <div id="speed" role="group" aria-label="Game speed"></div>
+</div>
+<div id="strip" hidden>
+  <button id="rate" class="chip" data-act="open:stars" aria-label="Stars and rating"></button>
+  <button id="goal" class="chip" data-act="goal"></button>
+  <button id="gear" class="chip" data-act="open:hotel" aria-label="Hotel and settings"></button>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<button id="homecam" class="chip" data-act="home" aria-label="Show the whole hotel" hidden></button>
+<button id="touch" class="chip" data-act="touch" aria-label="Your personal touch" hidden></button>
+
+<section id="sheet" aria-hidden="true"><header><h2 id="sheet-t"></h2><button class="x" data-act="close" aria-label="Close"></button></header><div class="tabs" id="tabs" hidden></div><div id="body"></div></section>
+<nav id="nav" hidden aria-label="Manage"></nav>
+<div id="place"><div><b id="place-t"></b><span id="place-d"></span></div><button class="btn buy" data-act="placed">Done</button></div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+
+<main id="title">
+  <div class="sky"><h1>Atithi</h1><p id="story">Your uncle has left you a four-room guest house in Paharganj, one leaking tap and ₹90,000. Turn it into a palace.</p></div>
+  <div class="low" id="low"><div id="load-t">Laying the bricks</div><div id="bar"><i></i></div></div>
+</main>
+
+<!-- main.js loads three.js and the 3D files, so the first screen shows before they arrive -->
+<script defer src="js/data.js"></script>
+<script defer src="js/events.js"></script>
+<script defer src="js/sim.js"></script>
+<script defer src="js/audio.js"></script>
+<script defer src="js/ui.js"></script>
+<script defer src="js/main.js"></script>
+</body>
+</html>
